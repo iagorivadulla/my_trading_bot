@@ -27,13 +27,13 @@ def golden_death_cross(monkey, market, reinvest=False):
         date, prices = market.now()
 
         ticker = prices.index[0][1]
-        price_today = prices.iloc[0]
+        price_today = prices['Close'][ticker]
 
-        amount_buy = monkey.fiat
+        amount_buy = monkey.fiat / price_today
         amount_sell = 0
 
         if ticker in monkey.assets:
-            amount_sell = monkey.assets[ticker]['amount'] * price_today
+            amount_sell = monkey.assets[ticker]['amount']
 
         prev_date = date - pd.Timedelta(days=1)
 
