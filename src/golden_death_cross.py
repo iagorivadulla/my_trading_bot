@@ -3,9 +3,12 @@ import pandas as pd
 
 def golden_death_cross(monkey, market, reinvest=False):
 
+    date, prices = market.now()
+    ticker = prices.index[0][1]
+
     #first calculate emas
-    ema50 = market.market['Close']['KO'].to_frame(name='Close').ta.ema(50)
-    ema200 = market.market['Close']['KO'].to_frame(name='Close').ta.ema(200)
+    ema50 = market.market['Close'][ticker].to_frame(name='Close').ta.ema(50)
+    ema200 = market.market['Close'][ticker].to_frame(name='Close').ta.ema(200)
 
     market.market['ema50'] = ema50
     market.market['ema200'] = ema200
