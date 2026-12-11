@@ -11,7 +11,7 @@ def bucks_every_month(monkey, market, invest: int, reinvest: bool = False, verbo
         date, prices = market.now()
 
         ticker = prices.index[0][1]
-        price_today = prices.iloc[0]
+        price_today = prices['Close'][ticker]
 
         if prices['Dividends'].iloc[0]:
             monkey.add_fiat(prices['Dividends'].iloc[0] * monkey.assets[ticker]['amount'])
