@@ -5,8 +5,8 @@ import pandas as pd
 
 class Market:
 
-    def __init__(self, market_data: str):
-        self.market = pd.read_parquet(market_data)
+    def __init__(self, market_data):
+        self.market = market_data
         self.step = 0
         self.end = False
 
